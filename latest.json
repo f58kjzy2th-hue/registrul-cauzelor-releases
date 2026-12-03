@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
-  "url": "https://raw.githubusercontent.com/f58kjzy2th-hue/registrul-cauzelor-releases/main/Registrul-cauzelor-Setup-1.2.0.exe",
-  "notes": "Actualizări automate: aplicația verifică la pornire dacă există o versiune nouă."
+  "version": "1.3.0",
+  "url": "https://raw.githubusercontent.com/f58kjzy2th-hue/registrul-cauzelor-releases/main/Registrul-cauzelor-Setup-1.3.0.exe",
+  "notes": "Versiunea vizibilă, opțiunea „Ține-mă minte”, confirmarea parolei la cont nou."
 }
