@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ștergerea contului Guildhall</title>
+<!-- Pagina publică pentru cererea de ștergere a contului (Google Play: „Account deletion URL").
+     Se publică în depozitul public de installere, cu GitHub Pages. Nu are nevoie de aplicație:
+     trimite un link de confirmare pe email (Supabase, fără cont nou), apoi șterge documentele și contul
+     cu aceeași funcție ca în aplicație (delete_my_account din server/15-stergere-cont.sql). -->
+<style>
+:root{--bg:#ece9e2;--page:#f5f4ef;--panel:#fffefb;--ink:#22211f;--mute:#6f6b63;--rule:#e2ded5;--soft:#efece6;--brick:#b9412e;--ok:#2f7d4f;
+ --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;--serif:Georgia,"Times New Roman",serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101315;--page:#15191b;--panel:#1d2124;--ink:#e8e6e2;--mute:#9c9890;--rule:#2d3236;--soft:#262b2e;--brick:#e0745c;--ok:#6cc08e;color-scheme:dark}}
+*{box-sizing:border-box}
+html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+.wrap{max-width:1200px;margin:0 auto;background:var(--page);min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--rule)}
+header .lg{width:30px;height:30px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font:700 17px var(--serif)}
+header b{font:700 19px var(--serif)}
+header nav{margin-left:auto;font-size:13px;color:var(--mute)}
+header nav button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:2px}
+header nav button.on{color:var(--ink);font-weight:700}
+main{max-width:640px;margin:0 auto;padding:36px 20px 24px}
+h1{font:700 32px/1.2 var(--serif);margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 24px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:0 0 16px}
+.card h2{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 10px;font-weight:600}
+.card ol{margin:0 0 8px;padding-left:20px}.card ol li{margin:2px 0}
+.card p{margin:0 0 10px}
+.small{font-size:13.5px;color:var(--mute)}
+ul.del{list-style:none;margin:0 0 8px;padding:0}ul.del li{padding:9px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px}ul.del li:last-child{border-bottom:0}
+ul.del li span:last-child{color:var(--mute);white-space:nowrap}
+label{display:block;font-size:13.5px;color:var(--mute);margin:12px 0 6px}
+input{font:inherit;font-size:16px;width:100%;padding:11px 14px;border:1px solid var(--rule);border-radius:11px;background:var(--soft);color:var(--ink);outline:none}
+input:focus{border-color:var(--brick)}
+.btn{display:inline-block;font:inherit;font-size:15px;font-weight:600;border:0;border-radius:10px;padding:11px 18px;margin-top:14px;background:var(--brick);color:#fff;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--rule)}.btns{display:flex;flex-wrap:wrap;gap:8px}.btns .btn{margin-top:14px}
+.msg{margin:12px 0 0;padding:10px 12px;border-radius:10px;border-left:3px solid var(--brick);background:var(--soft);font-size:14.5px}
+.msg.ok{border-left-color:var(--ok)}
+.teams{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 20px 40px}
+[hidden]{display:none!important}
+@media(max-width:560px){header{padding:14px 18px}main{padding:28px 16px 16px}h1{font-size:28px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="lg">G</span><b>Guildhall</b><nav><button type="button" data-l="ro" class="on">RO</button> · <button type="button" data-l="en">EN</button></nav></header>
+<main>
+  <h1 data-t="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+
+  <section class="card" id="cApp">
+    <h2 data-t="appH"></h2>
+    <ol><li data-t="a1"></li><li data-h="a2"></li><li data-h="a3"></li></ol>
+    <p class="small" data-t="a4"></p>
+  </section>
+
+  <section class="card" id="cWeb">
+    <h2 data-t="webH"></h2>
+    <div id="step1">
+      <p data-t="w1"></p>
+      <form id="fMail"><label for="em" data-t="emL"></label><input type="email" id="em" autocomplete="email" required placeholder="nume@exemplu.md">
+      <button class="btn" type="submit" id="bMail" data-t="send"></button></form>
+      <p class="small" style="margin:12px 0 0" data-t="w2"></p>
+    </div>
+    <div id="step2" hidden>
+      <p id="who"></p>
+      <ul class="del" id="sum"></ul>
+      <ul class="teams" id="teams" hidden></ul>
+      <div id="go">
+        <label for="ok" data-h="okL"></label><input type="text" id="ok" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <div class="btns"><button class="btn" type="button" id="bDel" data-t="del"></button><button class="btn ghost" type="button" id="bNo" data-t="no"></button></div>
+      </div>
+    </div>
+    <div id="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="whatH"></h2>
+    <ul class="del"><li data-t="d1"></li><li data-t="d2"></li><li data-t="d3"></li><li data-t="d4"></li><li data-t="d5"></li></ul>
+    <p class="small" style="margin:0" data-t="keep"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-t="teamH"></h2>
+    <p style="margin:0" data-t="team"></p>
+  </section>
+</main>
+<footer data-t="foot"></footer>
+</div>
+<script>
+'use strict';
+const SRV = {url:'https://yptrzbkjimgmwoxlztuf.supabase.co', key:'sb_publishable_CPxQVlnUcCwvAoPxI0VCPQ_RgydVG4a'};
+const T = {
+ ro:{h1:'Ștergerea contului Guildhall', lead:'Puteți cere oricând ștergerea contului dvs. Guildhall și a tuturor datelor legate de el.',
+  appH:'Din aplicație', a1:'Deschideți Guildhall și intrați în cont.', a2:'Mergeți la <b>Setări → Securitate și cont</b>.', a3:'Apăsați <b>Șterge contul</b> și confirmați.', a4:'Contul se șterge imediat.',
+  webH:'Fără aplicație', w1:'Scrieți emailul cu care intrați în Guildhall. Vă trimitem un link de confirmare. După ce îl deschideți, contul și datele se șterg.',
+  emL:'Emailul contului', send:'Trimite linkul de confirmare', w2:'Cererile fără confirmare din email nu se execută, ca nimeni să nu vă poată șterge contul în locul dvs.',
+  sent:'Dacă există un cont Guildhall cu acest email, linkul a fost trimis. Deschideți-l pe acest dispozitiv, în acest browser.',
+  wait:'Așteptați un minut înainte să cereți alt link.', bad:'Scrieți un email valid.',
+  who:e=>'Contul <b>'+e+'</b>. Se șterg definitiv:', okL:'Scrieți <b>ȘTERGE</b> pentru confirmare', del:'Șterge contul definitiv', no:'Renunț',
+  sC:'Cauzele, cu ședințele, termenele și notele', sT:'Sarcinile și memento-urile', sH:'Orele înregistrate', sCl:'Clienții, facturile și contractele', sR:'Setările, rapoartele și celelalte date', sF:'Documentele încărcate', sD:'Notificările și dispozitivele conectate', sA:'Contul de logare', all:'toate',
+  tLeave:(n,to)=>'Echipa <b>'+n+'</b>: cauzele dvs. și sarcinile deschise trec la <b>'+to+'</b>. Orele lucrate rămân în echipă.',
+  tDrop:n=>'Echipa <b>'+n+'</b> (doar dvs. în ea) se șterge odată cu contul.',
+  tOwn:n=>'Sunteți proprietarul echipei <b>'+n+'</b>, în care mai sunt colegi. Predați mai întâi echipa unui coleg din aplicație (Setări → Securitate și cont → Șterge contul), apoi ștergeți contul de acolo.',
+  typeOk:'Scrieți ȘTERGE pentru confirmare.', busyF:'Se șterg documentele…', busyA:'Se șterge contul…',
+  done:'Contul a fost șters. Datele dvs. nu mai sunt pe server.', noAcct:'Linkul nu mai este valabil. Cereți altul mai jos.', cancel:'Nu s-a șters nimic.',
+  notReady:'Ștergerea nu este pregătită pe server încă. Încercați mai târziu.', net:'Nu mă pot conecta la server. Încercați din nou.',
+  whatH:'Ce se șterge', d1:'Contul de logare (emailul, parola și legăturile cu Apple sau Google)', d2:'Cauzele, ședințele, termenele, sarcinile și notele', d3:'Orele înregistrate, clienții, facturile și contractele', d4:'Documentele încărcate', d5:'Notificările și dispozitivele conectate',
+  keep:'După ștergere nu mai păstrăm datele contului.',
+  teamH:'Dacă lucrați într-o echipă', team:'Cauzele pe care le-ați lucrat pentru echipă rămân la echipă și trec la administratorul ei. Proprietarul echipei predă mai întâi echipa unui coleg.',
+  foot:'Guildhall · dezvoltator: Dan Tarnovschi'},
+ en:{h1:'Deleting your Guildhall account', lead:'You can ask at any time for your Guildhall account and all the data linked to it to be deleted.',
+  appH:'In the app', a1:'Open Guildhall and sign in.', a2:'Go to <b>Settings → Security and account</b>.', a3:'Tap <b>Delete account</b> and confirm.', a4:'The account is deleted right away.',
+  webH:'Without the app', w1:'Enter the email you use to sign in to Guildhall. We’ll send you a confirmation link. Once you open it, the account and its data are deleted.',
+  emL:'Account email', send:'Send the confirmation link', w2:'Requests aren’t carried out without the email confirmation, so nobody else can delete your account.',
+  sent:'If a Guildhall account exists for this email, the link has been sent. Open it on this device, in this browser.',
+  wait:'Please wait a minute before asking for another link.', bad:'Enter a valid email.',
+  who:e=>'Account <b>'+e+'</b>. Permanently deleted:', okL:'Type <b>ȘTERGE</b> to confirm', del:'Delete account permanently', no:'Cancel',
+  sC:'Cases, with hearings, deadlines and notes', sT:'Tasks and memos', sH:'Recorded hours', sCl:'Clients, invoices and contracts', sR:'Settings, reports and other data', sF:'Uploaded documents', sD:'Notifications and connected devices', sA:'Sign-in account', all:'all',
+  tLeave:(n,to)=>'Team <b>'+n+'</b>: your cases and open tasks go to <b>'+to+'</b>. Hours worked stay in the team.',
+  tDrop:n=>'The team <b>'+n+'</b> (only you in it) is deleted with the account.',
+  tOwn:n=>'You own the team <b>'+n+'</b>, which still has colleagues. First hand the team over to a colleague in the app (Settings → Security and account → Delete account), then delete the account there.',
+  typeOk:'Type ȘTERGE to confirm.', busyF:'Deleting documents…', busyA:'Deleting the account…',
+  done:'Your account was deleted. Your data is no longer on the server.', noAcct:'This link is no longer valid. Ask for a new one below.', cancel:'Nothing was deleted.',
+  notReady:'Deletion isn’t set up on the server yet. Please try again later.', net:'Can’t reach the server. Please try again.',
+  whatH:'What is deleted', d1:'The sign-in account (email, password and links to Apple or Google)', d2:'Cases, hearings, deadlines, tasks and notes', d3:'Recorded hours, clients, invoices and contracts', d4:'Uploaded documents', d5:'Notifications and connected devices',
+  keep:'After deletion we keep none of the account’s data.',
+  teamH:'If you work in a team', team:'Cases you worked on for the team stay with the team and go to its admin. The team owner first hands the team over to a colleague.',
+  foot:'Guildhall · developer: Dan Tarnovschi'}
+};
+let LANG = 'ro';
+try { const q = new URLSearchParams(location.search).get('lang'); LANG = q === 'en' || q === 'ro' ? q : (localStorage.getItem('gh-del-lang') || (/^ro\b/i.test(navigator.language || '') ? 'ro' : 'en')); } catch (e) {}
+const t = k => T[LANG][k];
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = null, DRY = null, FILES = null, LAST = null;
+function paint() {
+  document.documentElement.lang = LANG;
+  document.title = t('h1');
+  document.querySelectorAll('[data-t]').forEach(x => x.textContent = t(x.dataset.t));
+  document.querySelectorAll('[data-h]').forEach(x => x.innerHTML = t(x.dataset.h));
+  document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+  if (DRY) summary();
+  if (LAST) msg(LAST[0], LAST[1], true);
+}
+function msg(k, ok, again) { LAST = k ? [k, ok] : null; $('#msg').innerHTML = k ? `<div class="msg${ok ? ' ok' : ''}">${esc(t(k))}</div>` : ''; }
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { LANG = b.dataset.l; try { localStorage.setItem('gh-del-lang', LANG); } catch (e) {} paint(); });
+
+async function call(path, opt, tok) {
+  const r = await fetch(SRV.url + path, Object.assign({}, opt, {headers:{apikey:SRV.key, Authorization:'Bearer ' + (tok || SRV.key), 'Content-Type':'application/json'}}));
+  const tx = await r.text(); let j = null; try { j = tx ? JSON.parse(tx) : null; } catch (e) {}
+  return {ok:r.ok, status:r.status, j};
+}
+/* 1. linkul de confirmare: doar pentru conturi existente (create_user: false) */
+$('#fMail').onsubmit = async e => {
+  e.preventDefault();
+  const em = $('#em').value.trim().toLowerCase(), b = $('#bMail');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg('bad'); return; }
+  b.disabled = true; msg('');
+  try {
+    const back = location.origin + location.pathname + '?lang=' + LANG;
+    const r = await call('/auth/v1/otp?redirect_to=' + encodeURIComponent(back), {method:'POST', body:JSON.stringify({email:em, create_user:false})});
+    if (r.status === 429) msg('wait'); else msg('sent', true);  /* același răspuns și când contul nu există */
+  } catch (er) { msg('net'); }
+  setTimeout(() => { b.disabled = false; }, 4000);
+};
+/* 2. întoarcerea din email: sesiunea vine în adresă (#access_token=…) */
+const rpc = (fn, args) => call('/rest/v1/rpc/' + fn, {method:'POST', body:JSON.stringify(args)}, S.access_token);
+async function list(prefix, out, depth) {
+  out = out || []; depth = depth || 0; if (depth > 6) return out;
+  for (let off = 0; ; off += 1000) {
+    const r = await call('/storage/v1/object/list/docs', {method:'POST', body:JSON.stringify({prefix, limit:1000, offset:off, sortBy:{column:'name', order:'asc'}})}, S.access_token);
+    if (!r.ok) { if (r.status === 404 || r.status === 400) return out; throw new Error('storage ' + r.status); }
+    const L = r.j || [];
+    for (const x of L) { if (!x || !x.name) continue; if (x.id || x.name === '.emptyFolderPlaceholder') out.push(prefix + x.name); else await list(prefix + x.name + '/', out, depth + 1); }
+    if (L.length < 1000) return out;
+  }
+}
+const li = (k, v) => `<li><span>${esc(t(k))}</span><span>${esc(v)}</span></li>`;
+function summary() {
+  const c = DRY.counts || {}, n = ks => ks.reduce((a, k) => a + (+c[k] || 0), 0), used = ['case', 'task', 'memo', 'time', 'client', 'invoice', 'contract', 'mandate'];
+  const rest = Object.keys(c).filter(k => !used.includes(k)).reduce((a, k) => a + (+c[k] || 0), 0);
+  const rows = [];
+  [['sC', n(['case'])], ['sT', n(['task', 'memo'])], ['sH', n(['time'])], ['sCl', n(['client', 'invoice', 'contract', 'mandate'])], ['sR', rest]].forEach(([k, v]) => { if (v) rows.push(li(k, v)); });
+  if (FILES === null) rows.push(li('sF', t('all'))); else if (FILES.length) rows.push(li('sF', FILES.length));
+  if (+DRY.devices) rows.push(li('sD', DRY.devices));
+  rows.push(li('sA', DRY.email || ''));
+  $('#who').innerHTML = t('who')(esc(DRY.email || ''));
+  $('#sum').innerHTML = rows.join('');
+  const tm = (DRY.teams || []).map(x => '<li>' + (x.action === 'choose' ? t('tOwn')(esc(x.name)) : x.action === 'drop' ? t('tDrop')(esc(x.name)) : t('tLeave')(esc(x.name), esc(x.to_name || ''))) + '</li>');
+  $('#teams').innerHTML = tm.join(''); $('#teams').hidden = !tm.length;
+  $('#go').hidden = (DRY.teams || []).some(x => x.action === 'choose');
+}
+async function back() {
+  const h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (!h.get('access_token') && !h.get('error')) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  $('#cWeb').scrollIntoView();
+  if (h.get('error') || !h.get('access_token')) { msg('noAcct'); return; }
+  S = {access_token:h.get('access_token')};
+  try {
+    const r = await rpc('delete_my_account', {p_confirm:'', p_dry:true});
+    if (r.status === 404 || (r.j && (r.j.code === 'PGRST202' || r.j.code === '42883'))) { msg('notReady'); return; }
+    if (!r.ok) { msg(r.status === 401 ? 'noAcct' : 'net'); return; }
+    DRY = r.j || {};
+    FILES = await list('u/' + userId(S.access_token) + '/').catch(() => null);
+  } catch (er) { msg('net'); return; }
+  $('#step1').hidden = true; $('#step2').hidden = false; summary();
+}
+function userId(tok) { try { return JSON.parse(atob(tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch (e) { return ''; } }
+$('#bNo').onclick = () => { S = null; DRY = null; FILES = null; $('#step2').hidden = true; $('#step1').hidden = false; msg('cancel', true); };
+$('#bDel').onclick = async () => {
+  const ok = ($('#ok').value || '').trim().toUpperCase().replace(/[ŞȘ]/g, 'S');
+  if (ok !== 'STERGE') { msg('typeOk'); return; }
+  const b = $('#bDel'), no = $('#bNo'); b.disabled = no.disabled = true; msg('');
+  try {
+    b.textContent = t('busyF');
+    let paths = FILES === null ? await list('u/' + userId(S.access_token) + '/') : FILES.slice();
+    for (const x of DRY.teams || []) if (x.action === 'drop') paths = paths.concat(await list('w/' + x.ws + '/'));
+    for (let i = 0; i < paths.length; i += 100) {
+      const r = await call('/storage/v1/object/docs', {method:'DELETE', body:JSON.stringify({prefixes:paths.slice(i, i + 100)})}, S.access_token);
+      if (!r.ok) throw new Error('storage ' + r.status);
+    }
+    b.textContent = t('busyA');
+    const r = await rpc('delete_my_account', {p_confirm:'ȘTERGE', p_dry:false});
+    if (!r.ok) throw new Error((r.j && r.j.message) || ('HTTP ' + r.status));
+  } catch (er) { b.disabled = no.disabled = false; b.textContent = t('del'); msg('net'); return; }
+  S = null; DRY = null; FILES = null; $('#step2').hidden = true; $('#step1').hidden = true; msg('done', true);
+};
+paint(); back();
+</script>
+</body>
+</html>
