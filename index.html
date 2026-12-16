@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guildhall · registrul de birou pentru profesia juridică din Moldova</title>
+<meta name="claude:search" content="The website of Guildhall, a desktop and phone app for lawyers and legal professionals in the Republic of Moldova. It tours the app with real screenshots and offers downloads for Windows, Mac and Android, in Romanian and English. A product landing page.">
+<meta name="description" content="Guildhall: cauze, ședințe de pe portalul instanțelor, sarcini, ore, onorarii și raportul lunar pentru avocatul îndrumător. Pentru Windows, Mac și Android.">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<!-- Pagina publică a aplicației. Capturile din img/ sunt din aplicația reală (4.0.3), pe contul demo cu date fictive (server/08-demo.sql).
+     Linkurile de descărcare se iau din latest.json (depozitul public de installere), deci rămân corecte la fiecare versiune nouă;
+     cele scrise mai jos sunt doar rezerva, dacă latest.json nu se poate citi. -->
+<style>
+:root{--bg:#f5f4ef;--panel:#fffefb;--soft:#f0eee6;--ink:#1f1e1c;--mute:#6e6a61;--rule:#e5e1d6;--slate:#2b2a27;--teal:#c15f3c;--onteal:#fff;--blue:#3b6fd4;
+--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Source Serif 4",Charter,"Bitstream Charter",Cambria,Georgia,serif}
+@media (prefers-color-scheme: dark){:root{--bg:#262624;--panel:#2f2e2b;--soft:#363531;--ink:#ece9e1;--mute:#a7a297;--rule:#43413c;--slate:#1d1c1a;--teal:#d9774f;--blue:#6f9bf0}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);border-top:3px solid var(--blue)}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;letter-spacing:-.015em}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+picture{display:block}
+#en{display:none}#en:target{display:block}#en:target+#ro{display:none}
+.top{max-width:1120px;margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px var(--serif)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.nav{display:flex;align-items:center;gap:16px;font-size:14.5px;color:var(--mute)}
+.nav a{text-decoration:none}
+.lg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+.lg a{padding:5px 10px;font-weight:600;font-size:13px;color:var(--mute);text-decoration:none}.lg a.on{background:var(--ink);color:var(--bg)}
+.pri{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--teal);color:var(--onteal);padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px}
+.sec{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--rule);background:var(--panel);padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px}
+.wrap{max-width:1120px;margin:0 auto;padding:72px 16px}
+.eye{margin:0 0 10px;font:600 12.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.h2{font-size:clamp(28px,4.2vw,42px)}
+.lead{color:var(--mute);max-width:640px;margin:14px 0 0;font-size:17px}
+.hline{font:italic 400 19px/1.5 var(--serif);color:var(--mute)}
+.shot img{width:100%}
+.shot{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 30px 60px -30px rgba(40,30,10,.35),0 2px 6px rgba(0,0,0,.05)}
+.demo{font-size:12.5px;color:var(--mute);margin-top:10px}
+.tour{display:grid;gap:80px;margin-top:48px}
+.tr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:center}
+.tr.rev{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}.tr.rev .tx{order:2}
+.tx h3{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+.tx p{color:var(--mute);margin:0 0 12px}
+.tx ul{margin:0;padding-left:18px}.tx li{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.card h3{font:600 16px var(--font);margin-bottom:6px;letter-spacing:0}
+.card p{margin:0;color:var(--mute);font-size:14.5px}
+.dl{background:var(--slate);color:#f5f4ef}
+.dlg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:900px;margin:0 auto}
+.dli{display:block;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px;text-align:left}
+.dli b{display:block;font-size:16px}.dli small{opacity:.72;font-size:13px}
+a.dli:hover{background:rgba(255,255,255,.12)}
+.dli.off{opacity:.6}
+.todo{background:rgba(255,200,0,.18);border-radius:4px;padding:0 4px}
+footer .top{color:var(--mute);font-size:13.5px;flex-wrap:wrap}
+@media (max-width:860px){.tr,.tr.rev{grid-template-columns:1fr}.tr.rev .tx{order:0}.nav .hide{display:none}.wrap{padding:56px 16px}}
+</style>
+</head>
+<body>
+
+<!-- ===================== ENGLISH ===================== -->
+<div id="en">
+<header>
+<div class="top">
+<div class="brand"><img src="img/icon.svg" alt="">Guildhall</div>
+<nav class="nav"><a class="hide" href="#en-tour">The app</a><a class="hide" href="#en-features">Features</a><a class="hide" href="#en-download">Download</a><span class="lg"><a href="#ro">RO</a><a class="on" href="#en">EN</a></span></nav>
+</div>
+<div style="max-width:1120px;margin:0 auto;padding:48px 16px 24px">
+<p class="eye">For lawyers and the legal professions of the Republic of Moldova</p>
+<h1 style="font-size:clamp(36px,6.4vw,64px);max-width:860px">Your practice, in order. Every case, every hearing, every hour.</h1>
+<p class="hline" style="max-width:660px;margin:18px 0 30px">Guildhall is the office register built for how a Moldovan law office really works: court portal hearings pulled into the case file, tasks by urgency, time and fees per client, and the monthly report for your supervising lawyer in one click.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="pri" href="#en-download">Download Guildhall</a><a class="sec" href="#en-tour">See the app</a></div>
+<p style="color:var(--mute);font-size:13.5px;margin-top:14px">Version <span class="ver">4.3.0</span> · Windows, Mac and Android · Romanian and English · Solo and Team accounts</p>
+</div>
+</header>
+
+<section style="max-width:1120px;margin:0 auto;padding:8px 16px 40px">
+<picture class="shot"><source srcset="img/en-dashboard-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/en-dashboard.webp" width="1600" height="1000" alt="The Guildhall dashboard: today's hearings and tasks, the week's agenda and the next hearing"></picture>
+<p class="demo">Screenshots of the real app, on a demo account with fictional sample data. No real clients or cases are shown.</p>
+</section>
+
+<section id="en-tour" style="border-top:1px solid var(--rule)">
+<div class="wrap">
+<p class="eye">The app</p>
+<h2 class="h2">A tour of Guildhall</h2>
+<p class="lead">Each part of the app answers one question a lawyer asks every day: what is next, where does this case stand, what is left to do, and what did the month add up to.</p>
+<div class="tour">
+
+<div class="tr">
+<div class="tx"><h3>The dashboard tells you what is next</h3><p>Open the app and the first screen sums up your day in one sentence: hearings, tasks and what is overdue, highlighted so it is never missed.</p>
+<ul><li>The next hearing with time, court and case number, and its preparation tasks</li><li>The week's agenda, day by day</li><li>Hearings that still need an outcome or hours</li></ul></div>
+<div class="shot"><img src="img/en-dashboard.webp" width="1600" height="1000" loading="lazy" alt="Dashboard"></div>
+</div>
+
+<div class="tr rev">
+<div class="tx"><h3>The case file keeps everything together</h3><p>Each case has its own file: court, number, parties, client, stage and the full history of hearings. Enter the case number and Guildhall checks the court portal, then puts the hearings and published judgments straight into the file.</p>
+<ul><li>Hearings, tasks, hours and documents linked to the case</li><li>Judgments and rulings from the courts' portal</li><li>A preview of how the case appears in the monthly report</li></ul></div>
+<div class="shot"><img src="img/en-case.webp" width="1600" height="1000" loading="lazy" alt="A case file"></div>
+</div>
+
+<div class="tr">
+<div class="tx"><h3>Tasks sorted by what matters</h3><p>Plan the day in a list, by due date, or in Focus, where tasks sit in four squares by urgency and importance. Drag a task from one square to another, give it a due date and link it to its case.</p>
+<ul><li>Today, the next 7 days, important and repeating tasks</li><li>Due dates appear on the dashboard and the calendar</li><li>A built-in timer logs time on the task as you work</li></ul></div>
+<div class="shot"><img src="img/en-tasks-focus.webp" width="1600" height="1000" loading="lazy" alt="Tasks in Focus mode"></div>
+</div>
+
+<div class="tr rev">
+<div class="tx"><h3>Hours, fees and invoices per client</h3><p>Log time by hand or with the timer. Set an hourly rate or a fixed fee per client, and Guildhall works out what is billed and what is still owed. Contracts, mandates and invoices live next to the client.</p>
+<ul><li>Hourly rates or fixed fees, per client</li><li>Unbilled hours turned into an invoice in one click</li><li>Contracts and legal assistance mandates in one place</li></ul></div>
+<div class="shot"><img src="img/en-clients.webp" width="1600" height="1000" loading="lazy" alt="A client with cases, hours and invoices"></div>
+</div>
+
+<div class="tr">
+<div class="tx"><h3>The monthly report, written for you</h3><p>For trainee lawyers, the monthly activity report for the supervising lawyer is built from the cases you worked on: cases under examination and cases completed, in the required layout, as a Word document. Client reports work the same way.</p>
+<ul><li>Monthly activity report for the supervising lawyer (.docx)</li><li>Legal assistance report for the client, with hours and amounts</li><li>A warning when a case still shows a past hearing date</li></ul></div>
+<div class="shot"><img src="img/en-reports.webp" width="1600" height="1000" loading="lazy" alt="The monthly activity report"></div>
+</div>
+
+<div class="tr rev">
+<div class="tx"><h3>A calendar of hearings, tasks and events</h3><p>Hearings, due dates, events and reminders on one calendar, by month or by week. Drag a hearing or task to another day, and Guildhall warns you when two hearings are too close together.</p>
+<ul><li>Month and week views, with today's agenda beside them</li><li>Export to Outlook, Google Calendar or your phone (.ics)</li><li>Notifications before hearings and deadlines</li></ul></div>
+<div class="shot"><img src="img/en-calendar.webp" width="1600" height="1000" loading="lazy" alt="The calendar"></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="en-features" style="background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+<div class="wrap">
+<p class="eye">Everything else</p>
+<h2 class="h2">Small things that save an afternoon</h2>
+<div class="grid">
+<div class="card"><h3>More than lawyers</h3><p>Profiles for mediators, authorised administrators, in-house lawyers, bailiffs, notaries and accountants, each with its own records and deadlines.</p></div>
+<div class="card"><h3>Solo or Team accounts</h3><p>Work alone, or share cases, tasks, hours and clients with your office. The server decides who sees each record.</p></div>
+<div class="card"><h3>Laws and news</h3><p>What the Official Gazette published and what enters into force, legal news from Moldovan sources, and the official BNM exchange rate.</p></div>
+<div class="card"><h3>Calculators</h3><p>Deadlines, penalties and the quick calculations a practice needs, without leaving the app.</p></div>
+<div class="card"><h3>Documents in the cloud</h3><p>Upload files to the case they belong to and open them from any computer or phone you sign in on.</p></div>
+<div class="card"><h3>Four designs, light and dark</h3><p>Classic, Minimal, Atelier and Contur, each in light or dark mode.</p></div>
+<div class="card"><h3>Translator mode</h3><p>Orders, delivery deadlines, the translation register and the certification text, for translation work.</p></div>
+<div class="card"><h3>Secure by design</h3><p>Personal sign-in with optional two-step verification, and row-level security on the server keeps every account's data separate.</p></div>
+</div>
+</div>
+</section>
+
+<section id="en-download" class="dl">
+<div class="wrap" style="text-align:center">
+<img src="img/icon.svg" alt="" style="width:52px;height:52px;border-radius:12px;margin:0 auto 18px">
+<h2 class="h2">Bring order to your practice</h2>
+<p style="opacity:.8;max-width:560px;margin:14px auto 28px;font-size:17px">Download Guildhall <span class="ver">4.3.0</span>, sign in, and add your first case in a few minutes.</p>
+<div class="dlg">
+<a class="dli" data-k="url" href="https://raw.githubusercontent.com/f58kjzy2th-hue/registrul-cauzelor-releases/main/Guildhall-Setup-4.3.0.exe"><b>Windows</b><small>Windows 10 and 11 · installer (.exe)</small></a>
+<a class="dli" data-k="mac_arm64" href="https://raw.githubusercontent.com/f58kjzy2th-hue/registrul-cauzelor-releases/main/Guildhall-4.2.0-mac-arm64.zip"><b>Mac</b><small>Apple silicon (M1 and later) · .zip</small></a>
+<a class="dli" data-k="android" href="https://raw.githubusercontent.com/f58kjzy2th-hue/registrul-cauzelor-releases/main/Guildhall-4.3.0-android.apk"><b>Android</b><small>Phones and tablets · .apk</small></a>
+<span class="dli off"><b>iPhone</b><small>Coming soon to the App Store</small></span>
+</div>
+</div>
+</section>
+<footer><div class="top"><span>© 2026 Guildhall</span><a href="stergere-cont/">Delete your account</a><span>Made in Chișinău for the legal profession of the Republic of Moldova</span></div></footer>
+</div>
+
+<!-- ===================== ROMÂNĂ ===================== -->
+<div id="ro">
+<header>
+<div class="top">
+<div class="brand"><img src="img/icon.svg" alt="">Guildhall</div>
+<nav class="nav"><a class="hide" href="#ro-tour">Aplicația</a><a class="hide" href="#ro-features">Funcții</a><a class="hide" href="#ro-download">Descarcă</a><span class="lg"><a class="on" href="#ro">RO</a><a href="#en">EN</a></span></nav>
+</div>
+<div style="max-width:1120px;margin:0 auto;padding:48px 16px 24px">
+<p class="eye">Pentru avocați și profesiile juridice din Republica Moldova</p>
+<h1 style="font-size:clamp(36px,6.4vw,64px);max-width:860px">Practica ta, în ordine. Fiecare cauză, fiecare ședință, fiecare oră.</h1>
+<p class="hline" style="max-width:660px;margin:18px 0 30px">Guildhall este registrul de birou construit pe felul în care lucrează cu adevărat un cabinet de avocat din Moldova: ședințele de pe portalul instanțelor aduse direct în fișa cauzei, sarcinile după urgență, orele și onorariile pe client și raportul lunar către avocatul îndrumător dintr-un singur clic.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="pri" href="#ro-download">Descarcă Guildhall</a><a class="sec" href="#ro-tour">Vezi aplicația</a></div>
+<p style="color:var(--mute);font-size:13.5px;margin-top:14px">Versiunea <span class="ver">4.3.0</span> · Windows, Mac și Android · română și engleză · conturi Solo și Echipă</p>
+</div>
+</header>
+
+<section style="max-width:1120px;margin:0 auto;padding:8px 16px 40px">
+<picture class="shot"><source srcset="img/ro-dashboard-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/ro-dashboard.webp" width="1600" height="1000" alt="Panoul Guildhall: ședințele și sarcinile zilei, agenda săptămânii și următoarea ședință"></picture>
+<p class="demo">Capturi din aplicația reală, pe un cont demo cu date fictive. Nu apar clienți sau cauze reale.</p>
+</section>
+
+<section id="ro-tour" style="border-top:1px solid var(--rule)">
+<div class="wrap">
+<p class="eye">Aplicația</p>
+<h2 class="h2">Un tur prin Guildhall</h2>
+<p class="lead">Fiecare parte a aplicației răspunde la o întrebare pe care un avocat și-o pune zilnic: ce urmează, unde a ajuns cauza, ce mai e de făcut și ce a însumat luna.</p>
+<div class="tour">
+
+<div class="tr">
+<div class="tx"><h3>Panoul îți spune ce urmează</h3><p>Deschizi aplicația și primul ecran îți rezumă ziua într-o propoziție: ședințele, sarcinile și ce a întârziat, evidențiat ca să nu fie scăpat.</p>
+<ul><li>Următoarea ședință cu ora, instanța, numărul dosarului și sarcinile de pregătire</li><li>Agenda săptămânii, zi cu zi</li><li>Ședințele care mai așteaptă rezultatul sau orele</li></ul></div>
+<div class="shot"><img src="img/ro-dashboard.webp" width="1600" height="1000" loading="lazy" alt="Panoul"></div>
+</div>
+
+<div class="tr rev">
+<div class="tx"><h3>Fișa cauzei ține totul la un loc</h3><p>Fiecare cauză are fișa ei: instanța, numărul, părțile, clientul, stadiul și tot istoricul ședințelor. Introduci numărul dosarului, iar Guildhall verifică portalul instanțelor și pune ședințele și hotărârile publicate direct în fișă.</p>
+<ul><li>Ședințe, sarcini, ore și documente legate de cauză</li><li>Hotărâri și încheieri de pe portalul instanțelor</li><li>Cum apare cauza în raportul lunar, pe măsură ce scrii</li></ul></div>
+<div class="shot"><img src="img/ro-case.webp" width="1600" height="1000" loading="lazy" alt="Fișa unei cauze"></div>
+</div>
+
+<div class="tr">
+<div class="tx"><h3>Sarcinile, după ce contează</h3><p>Planifici ziua într-o listă, pe termene sau în modul Focus, unde sarcinile stau în patru pătrate, după urgență și importanță. Muți o sarcină dintr-un pătrat în altul, îi dai un termen și o legi de cauza ei.</p>
+<ul><li>Azi, următoarele 7 zile, sarcini importante și care se repetă</li><li>Termenele apar pe panou și în calendar</li><li>Cronometrul încorporat înregistrează timpul pe sarcină cât lucrezi</li></ul></div>
+<div class="shot"><img src="img/ro-tasks-focus.webp" width="1600" height="1000" loading="lazy" alt="Sarcinile în modul Focus"></div>
+</div>
+
+<div class="tr rev">
+<div class="tx"><h3>Ore, onorarii și facturi pe client</h3><p>Înregistrezi timpul manual sau cu cronometrul. Stabilești un tarif orar sau o sumă fixă pe client, iar Guildhall calculează ce s-a facturat și ce mai e de încasat. Contractele, mandatele și facturile stau lângă client.</p>
+<ul><li>Tarif orar sau sume fixe, pe client</li><li>Orele nefacturate devin cont de plată dintr-un clic</li><li>Contracte și mandate de asistență juridică într-un singur loc</li></ul></div>
+<div class="shot"><img src="img/ro-clients.webp" width="1600" height="1000" loading="lazy" alt="Un client cu cauzele, orele și conturile de plată"></div>
+</div>
+
+<div class="tr">
+<div class="tx"><h3>Raportul lunar, scris pentru tine</h3><p>Pentru avocații stagiari, raportul lunar de activitate către avocatul îndrumător se construiește din cauzele la care ai lucrat: litigii în examinare și finalizate, în forma cerută, ca document Word. Rapoartele pentru clienți funcționează la fel.</p>
+<ul><li>Raport lunar de activitate pentru avocatul îndrumător (.docx)</li><li>Raport de asistență juridică pentru client, cu ore și sume</li><li>Avertizare când o cauză are încă un termen trecut</li></ul></div>
+<div class="shot"><img src="img/ro-reports.webp" width="1600" height="1000" loading="lazy" alt="Raportul lunar de activitate"></div>
+</div>
+
+<div class="tr rev">
+<div class="tx"><h3>Calendarul ședințelor, sarcinilor și evenimentelor</h3><p>Ședințele, termenele, evenimentele și mementourile într-un singur calendar, pe lună sau pe săptămână. Tragi o ședință sau o sarcină în altă zi, iar Guildhall te avertizează când două ședințe sunt prea apropiate.</p>
+<ul><li>Vedere pe lună și pe săptămână, cu agenda zilei alături</li><li>Export în Outlook, Google Calendar sau pe telefon (.ics)</li><li>Notificări înainte de ședințe și termene</li></ul></div>
+<div class="shot"><img src="img/ro-calendar.webp" width="1600" height="1000" loading="lazy" alt="Calendarul"></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="ro-features" style="background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+<div class="wrap">
+<p class="eye">Și încă ceva</p>
+<h2 class="h2">Lucruri mici care economisesc o după-amiază</h2>
+<div class="grid">
+<div class="card"><h3>Nu doar pentru avocați</h3><p>Profiluri pentru mediatori, administratori autorizați, juriști, executori judecătorești, notari și contabili, fiecare cu registrele și termenele lui.</p></div>
+<div class="card"><h3>Conturi Solo sau Echipă</h3><p>Lucrezi singur sau împarți cauzele, sarcinile, orele și clienții cu cabinetul. Serverul decide cine vede fiecare înregistrare.</p></div>
+<div class="card"><h3>Legi și noutăți</h3><p>Ce s-a publicat în Monitorul Oficial și ce intră în vigoare, noutăți juridice din surse din Moldova și cursul oficial BNM.</p></div>
+<div class="card"><h3>Calculatoare</h3><p>Termene, penalități și calculele rapide de care are nevoie un cabinet, fără să ieși din aplicație.</p></div>
+<div class="card"><h3>Documente în cloud</h3><p>Încarci fișierele la cauza căreia îi aparțin și le deschizi de pe orice calculator sau telefon pe care te autentifici.</p></div>
+<div class="card"><h3>Patru designuri, luminos și întunecat</h3><p>Classic, Minimal, Atelier și Contur, fiecare în modul luminos sau întunecat.</p></div>
+<div class="card"><h3>Modul traducător</h3><p>Comenzi, termene de predare, registrul traducerilor și formula de certificare, pentru lucrul de traducere.</p></div>
+<div class="card"><h3>Securitate din construcție</h3><p>Autentificare personală cu verificare în doi pași, la alegere, iar securitatea la nivel de rând pe server ține separate datele fiecărui cont.</p></div>
+</div>
+</div>
+</section>
+
+<section id="ro-download" class="dl">
+<div class="wrap" style="text-align:center">
+<img src="img/icon.svg" alt="" style="width:52px;height:52px;border-radius:12px;margin:0 auto 18px">
+<h2 class="h2">Pune ordine în practica ta</h2>
+<p style="opacity:.8;max-width:560px;margin:14px auto 28px;font-size:17px">Descarcă Guildhall <span class="ver">4.3.0</span>, autentifică-te și adaugă prima cauză în câteva minute.</p>
+<div class="dlg">
+<a class="dli" data-k="url" href="https://raw.githubusercontent.com/f58kjzy2th-hue/registrul-cauzelor-releases/main/Guildhall-Setup-4.3.0.exe"><b>Windows</b><small>Windows 10 și 11 · installer (.exe)</small></a>
+<a class="dli" data-k="mac_arm64" href="https://raw.githubusercontent.com/f58kjzy2th-hue/registrul-cauzelor-releases/main/Guildhall-4.2.0-mac-arm64.zip"><b>Mac</b><small>Procesor Apple (M1 și mai noi) · .zip</small></a>
+<a class="dli" data-k="android" href="https://raw.githubusercontent.com/f58kjzy2th-hue/registrul-cauzelor-releases/main/Guildhall-4.3.0-android.apk"><b>Android</b><small>Telefoane și tablete · .apk</small></a>
+<span class="dli off"><b>iPhone</b><small>În curând în App Store</small></span>
+</div>
+</div>
+</section>
+<footer><div class="top"><span>© 2026 Guildhall</span><a href="stergere-cont/">Ștergerea contului</a><span>Făcut la Chișinău pentru profesia juridică din Republica Moldova</span></div></footer>
+</div>
+
+<script>
+/* Linkurile de descărcare urmează versiunea publicată (latest.json, același fișier pe care îl citește aplicația pentru actualizări). */
+fetch('https://raw.githubusercontent.com/f58kjzy2th-hue/registrul-cauzelor-releases/main/latest.json', {cache: 'no-store'})
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (j) {
+    if (!j || !j.version) return;
+    var ok = function (u) { return typeof u === 'string' && u.indexOf('https://raw.githubusercontent.com/f58kjzy2th-hue/registrul-cauzelor-releases/') === 0; };
+    document.querySelectorAll('.ver').forEach(function (e) { e.textContent = String(j.version).replace(/[^0-9.]/g, ''); });
+    document.querySelectorAll('a.dli[data-k]').forEach(function (a) { var u = j[a.dataset.k]; if (ok(u)) a.href = u; });
+  }).catch(function () {});
+</script>
+</body>
+</html>
